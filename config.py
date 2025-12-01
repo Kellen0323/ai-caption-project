@@ -1,6 +1,7 @@
 # Hyperparameter and Path Configuration
 # config.py
 import os
+import torch
 
 # 기본 경로
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -25,4 +26,4 @@ OUTPUT_DIR = os.path.join(PROJECT_ROOT, "outputs")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 CHECKPOINT_PATH = os.path.join(OUTPUT_DIR, "keyword_tagger.pt")
 
-DEVICE = "cuda"  # GPU 사용.
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
