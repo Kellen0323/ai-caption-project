@@ -22,19 +22,19 @@ class ImageTagDataset(Dataset):
 
     def __init__(self, csv_path, processor, num_labels, transform=None):
         self.df = pd.read_csv(csv_path)   # load annotations.csv
-        self.processor = processor  # CLIPProcessor from transformers
+        self.processor = processor  # CLIPProcessor from transformers, 이미지 전처리 담당.
         self.num_labels = num_labels   # keyword numbers
         self.transform = transform
 
         with open(KEYWORD_PATH, "r", encoding="utf-8") as f:   # load keywords.json
             self.keywords = json.load(f)
 
-    def __len__(self):
+    def __len__(self):   # When len(dataset) is called.
         return len(self.df)   # number of rows in annotation.csv
 
     def _load_image(self, image_path):
         img = Image.open(image_path).convert("RGB")   # load image and convert to RGB
-        return img
+        return img   # return PIL.Image object
 
     def _encode_labels(self, label_str):
         # "0 2 5" -> multi-hot vector
