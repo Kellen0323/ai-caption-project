@@ -7,7 +7,7 @@ import torch
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 IMAGE_DIR = os.path.join(DATA_DIR, "images")
-ANNOTATION_PATH = os.path.join(DATA_DIR, "annotations.csv")
+ANNOTATION_PATH = os.path.join(DATA_DIR, "annotation.csv")
 KEYWORD_PATH = os.path.join(PROJECT_ROOT, "keywords.json")
 
 # 사용할 CLIP 모델 이름.
