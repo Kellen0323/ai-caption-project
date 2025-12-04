@@ -2,6 +2,7 @@
 # infer_keywords.py
 import os
 import json
+import sys
 from typing import List
 
 import torch
@@ -49,13 +50,21 @@ class KeywordInferenceEngine:
             if score < threshold:
                 continue
             kw = self.keywords[idx]
-            results.append(kw["label"])
-            
+            results.append(
+                {
+                    "label": kw["label"],
+                    "score": score,
+                }
+            )
+
         return results
 
 
 if __name__ == "__main__":
     engine = KeywordInferenceEngine()
-    test_image = os.path.join("data", "images", "example.png")
-    preds = engine.predict_topk(test_image, k=16)
+    if len(sys.argv) > 1:
+        image_path = sys.argv[1]
+    else:
+        image_path = os.path.join("data", "images", "example.png")
+    preds = engine.predict_topk(image_path, k=16)
     print(json.dumps(preds, ensure_ascii=False, indent=2))   # json.dumps()로 한글 변환, 이후 이를 프론트로 전달.
