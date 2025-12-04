@@ -47,7 +47,7 @@ class ImageTagDataset(Dataset):
 
     def __getitem__(self, idx):
         row = self.df.iloc[idx]   # annotaion.csv의 idx번째 행을 Series형태로 가져옴.
-        img_path = os.path.join(IMAGE_DIR, row["Image_src"])   # full image path in Image Directory.
+        img_path = os.path.join(IMAGE_DIR, row["Image_src"] + ".png")   # full image path in Image Directory.
         image = self._load_image(img_path)
 
         if self.transform is not None:
