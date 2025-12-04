@@ -45,7 +45,7 @@ class KeywordInferenceEngine:
         scores = topk.values.cpu().tolist()
 
         results = []
-        for idx, score in zip(indices, scores):
+        for idx, score in zip(indices, scores):   # zip()으로 index와 score를 쌍으로 묶어준 후 반환.
             if score < threshold:
                 continue
             kw = self.keywords[idx]
@@ -61,4 +61,4 @@ if __name__ == "__main__":
     engine = KeywordInferenceEngine()
     test_image = os.path.join("data", "images", "example.png")
     preds = engine.predict_topk(test_image, k=16)
-    print(json.dumps(preds, ensure_ascii=False, indent=2))
+    print(json.dumps(preds, ensure_ascii=False, indent=2))   # json.dumps()로 한글 변환, 이후 이를 프론트로 전달.
