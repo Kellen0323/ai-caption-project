@@ -49,11 +49,8 @@ class KeywordInferenceEngine:
             if score < threshold:
                 continue
             kw = self.keywords[idx]
-            results.append(
-                {
-                    "label": kw["label"]
-                }
-            )
+            results.append(kw["label"])
+            
         return results
 
 
