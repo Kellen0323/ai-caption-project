@@ -50,13 +50,8 @@ class KeywordInferenceEngine:
             if score < threshold:
                 continue
             kw = self.keywords[idx]
-            results.append(
-                {
-                    "label": kw["label"],
-                    "score": score,
-                }
-            )
-
+            results.append(kw["label"])   # 키워드 라벨만 추출하여 리스트에 추가.
+            
         return results
 
 
