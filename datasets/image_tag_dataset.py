@@ -40,27 +40,27 @@ class ImageTagDataset(Dataset):
         # "0 2 5" -> multi-hot vector
         label_ids = [int(x) for x in str(label_str).split()]
         target = torch.zeros(self.num_labels, dtype=torch.float32)
-        for lid in label_ids:
+        for lid in label_ids:   # multi-hot encoding
             if 0 <= lid < self.num_labels:
                 target[lid] = 1.0
-        return target
+        return target   # return multi-hot encoded tensor
 
     def __getitem__(self, idx):
-        row = self.df.iloc[idx]
-        img_path = os.path.join(IMAGE_DIR, row["image_filename"])
+        row = self.df.iloc[idx]   # annotaion.csv의 idx번째 행을 Series형태로 가져옴.
+        img_path = os.path.join(IMAGE_DIR, row["Image_src"])   # full image path in Image Directory.
         image = self._load_image(img_path)
 
         if self.transform is not None:
             image = self.transform(image)
 
         # CLIPProcessor를 사용해 pixel_values 생성
-        processed = self.processor(
+        processed = self.processor(   # Dictionary 형태로 반환. [1, 3, H, W]
             images=image,
-            return_tensors="pt"
+            return_tensors="pt"   # PyTorch tensor로 반환
         )
         pixel_values = processed["pixel_values"].squeeze(0)  # [3, H, W]
 
-        labels = self._encode_labels(row["labels"])
+        labels = self._encode_labels(row["Keyword_ids"])   # multi-hot encoded tensor
 
         return {
             "pixel_values": pixel_values,
