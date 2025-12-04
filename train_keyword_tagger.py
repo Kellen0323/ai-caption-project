@@ -96,7 +96,7 @@ def main():
     # import "openai/clip-vit-base-patch32" model from config.py
     processor = CLIPProcessor.from_pretrained(CLIP_MODEL_NAME)
 
-    # 
+
     dataset = ImageTagDataset(
         csv_path=ANNOTATION_PATH,
         processor=processor,
@@ -104,7 +104,7 @@ def main():
     )
 
     # train/val split (8:2)
-    total_len = len(dataset)
+    total_len = len(dataset)   # return len(self.df)   # number of rows in annotation.csv
     val_len = int(math.ceil(total_len * 0.2))
     train_len = total_len - val_len
     train_dataset, val_dataset = random_split(dataset, [train_len, val_len])
@@ -143,8 +143,8 @@ def main():
         total_loss = 0.0
 
         for batch in tqdm(train_loader, desc=f"Epoch {epoch} [Train]"):
-            pixel_values = batch["pixel_values"].to(DEVICE)
-            labels = batch["labels"].to(DEVICE)
+            pixel_values = batch["pixel_values"].to(DEVICE)   # CLIPProcessor가 만든 dictionary key.
+            labels = batch["labels"].to(DEVICE)   # multi-hot encoded labels
 
             optimizer.zero_grad()
             logits = model(pixel_values)
@@ -170,7 +170,7 @@ def main():
                 loss = criterion(logits, labels)
                 total_val_loss += loss.item() * pixel_values.size(0)
 
-                probs = torch.sigmoid(logits)
+                probs = torch.sigmoid(logits)   # 멀티라벨 분류이므로 sigmoid 사용.
                 prec, rec = calculate_metrics(probs.cpu(), labels.cpu(), k=5)
                 total_prec += prec
                 total_rec += rec
