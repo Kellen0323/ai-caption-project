@@ -14,7 +14,7 @@ KEYWORD_PATH = os.path.join(PROJECT_ROOT, "keywords.json")
 CLIP_MODEL_NAME = "openai/clip-vit-base-patch32"
 
 # 학습 관련 설정, 후에 조정 예정.
-NUM_EPOCHS = 15
+NUM_EPOCHS = 50
 BATCH_SIZE = 16
 LEARNING_RATE = 1e-3
 WEIGHT_DECAY = 1e-4
