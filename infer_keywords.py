@@ -31,7 +31,7 @@ class KeywordInferenceEngine:
         self.model.eval()
         self.device = device
 
-    def predict_topk(self, image_path: str, k: int = 16, threshold: float = 0.1):   # threshold는 확률이 너무 낮으면 걸러낸다.
+    def predict_topk(self, image_path: str, k: int = 16):   # threshold는 확률이 너무 낮으면 걸러낸다.
         image = Image.open(image_path).convert("RGB")   # 이미지를 RGB로 변환
         processed = self.processor(images=image, return_tensors="pt")   # CLIPProcessor를 통해 PyTorch 텐서로 변환
         pixel_values = processed["pixel_values"].to(self.device)   # processed dict의 pixel_values가 이미지 텐서
@@ -46,9 +46,8 @@ class KeywordInferenceEngine:
         scores = topk.values.cpu().tolist()
 
         results = []
-        for idx, score in zip(indices, scores):   # zip()으로 index와 score를 쌍으로 묶어준 후 반환.
-            if score < threshold:
-                continue
+        for idx, _ in zip(indices, scores):   # zip()으로 index와 score를 쌍으로 묶어준 후 반환.
+    
             kw = self.keywords[idx]
             results.append(kw["label"])   # 키워드 라벨만 추출하여 리스트에 추가.
             
